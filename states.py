@@ -1,7 +1,7 @@
 from aiogram.fsm.state import State, StatesGroup
 
 
-class Test(StatesGroup):
+class OrderForm(StatesGroup):
     service = State()
     name_car = State()
     user_name = State()

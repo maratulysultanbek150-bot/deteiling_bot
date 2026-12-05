@@ -1,6 +1,4 @@
 from aiogram.types import (
-    ReplyKeyboardMarkup,
-    KeyboardButton,
     InlineKeyboardMarkup,
     InlineKeyboardButton,
 )
@@ -35,5 +33,14 @@ services_kb = InlineKeyboardMarkup(
                 text="Керамика / плёнка", callback_data="керамика / плёнка"
             )
         ],
+    ]
+)
+
+order_moderation_kb = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [
+            InlineKeyboardButton(text="❌ Отмена", callback_data="отмена"),
+            InlineKeyboardButton(text="✅ Потвердить", callback_data="принят"),
+        ]
     ]
 )
