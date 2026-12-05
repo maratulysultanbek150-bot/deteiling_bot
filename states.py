@@ -1,0 +1,9 @@
+from aiogram.fsm.state import State, StatesGroup
+
+
+class Test(StatesGroup):
+    service = State()
+    name_car = State()
+    user_name = State()
+    phone_number = State()
+    coments = State()
