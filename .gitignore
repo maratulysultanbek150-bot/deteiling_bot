@@ -1,22 +1,7 @@
-# Секреты и переменные окружения
 .env
 .env.*
-!.env.example
-
-# Виртуальное окружение
 .venv/
 venv/
-env/
-ENV/
-
-# Кэш Python и скомпилированные файлы
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Кэш VS Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+.vscode/
