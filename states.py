@@ -6,4 +6,3 @@ class OrderForm(StatesGroup):
     name_car = State()
     user_name = State()
     phone_number = State()
-    coments = State()
