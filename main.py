@@ -1,19 +1,18 @@
-import os
 import asyncio
 from aiogram import Bot, Dispatcher
 from config import TOKEN
-from handlers import router
+from handlers import router, logger
 import logging
 import sys
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher()
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     stream=sys.stdout,
 )
-
-bot = Bot(token=TOKEN)
-dp = Dispatcher()
 
 
 async def main():
@@ -23,7 +22,7 @@ async def main():
 
 if __name__ == "__main__":
     try:
+        logger.info("bot start")
         asyncio.run(main())
-        print("bot start")
     except KeyboardInterrupt:
-        print("bot stopped")
+        pass

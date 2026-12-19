@@ -28,5 +28,4 @@ def order_text(order_data: dict) -> str:
         f"Авто: {order_data.get('name_car')}\n"
         f"Имя: {order_data.get('user_name')}\n"
         f"Телефон: {order_data.get('phone_number')}\n"
-        f"Комментарий: {order_data.get('coments') or 'нет'}"
     )

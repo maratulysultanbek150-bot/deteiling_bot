@@ -17,6 +17,8 @@ import logging
 
 router = Router()
 
+logger = logging.getLogger(__name__)
+
 
 # Приветствие и выдача меню
 @router.message(CommandStart())
@@ -98,9 +100,6 @@ async def set_phone_number(message: Message, state: FSMContext):
 📞Телефон: {order_data['phone_number']}.""",
         reply_markup=order_moderation_kb,
     )
-
-
-logger = logging.getLogger(__name__)
 
 
 @router.callback_query(F.data.in_({"принят", "отмена"}))

@@ -44,7 +44,7 @@ order_moderation_kb = InlineKeyboardMarkup(
     inline_keyboard=[
         [
             InlineKeyboardButton(text="❌ Отмена", callback_data="отмена"),
-            InlineKeyboardButton(text="✅ Потвердить", callback_data="принят"),
+            InlineKeyboardButton(text="✅ Подтвердить", callback_data="принят"),
         ]
     ]
 )
