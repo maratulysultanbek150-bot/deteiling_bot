@@ -13,6 +13,7 @@ from config import WORKER_ID
 from aiogram.fsm.context import FSMContext
 from aiogram.enums import ParseMode
 from validators import is_valid_phone, is_valid_text
+import logging
 
 router = Router()
 
@@ -99,8 +100,12 @@ async def set_phone_number(message: Message, state: FSMContext):
     )
 
 
+logger = logging.getLogger(__name__)
+
+
 @router.callback_query(F.data.in_({"принят", "отмена"}))
 async def order_verify(callback: CallbackQuery, state: FSMContext, bot: Bot):
+    await callback.answer()
     if callback.data == "принят":
         order_data = await state.get_data()
         await bot.send_message(
@@ -110,9 +115,10 @@ async def order_verify(callback: CallbackQuery, state: FSMContext, bot: Bot):
         )
         await state.clear()
         await callback.message.edit_text("✅Заявка отправлена, ожидайте ответа.")
+        logger.info("Новая заявка от user_id=%s", callback.from_user.id)
     else:
         await state.clear()
-        await callback.message.edit_text("❌заявка отменнена.")
+        await callback.message.edit_text("❌заявка отменена.")
 
     await callback.message.answer(text="Главное меню:", reply_markup=menu_kb)
 
