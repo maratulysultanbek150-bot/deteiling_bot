@@ -47,6 +47,7 @@ async def get_phone(callback: CallbackQuery):
 # Начало заявки (сценария)
 @router.callback_query(F.data == "заявка")
 async def start_order(callback: CallbackQuery, state: FSMContext):
+    await state.clear()
     await callback.answer()
     await state.set_state(OrderForm.service)
     await callback.message.answer("🛠️Выберите нужную услугу:", reply_markup=services_kb)
@@ -55,6 +56,7 @@ async def start_order(callback: CallbackQuery, state: FSMContext):
 @router.callback_query(OrderForm.service)
 async def set_service(callback: CallbackQuery, state: FSMContext):
     await callback.answer()
+    await callback.message.edit_text(f"🛠️Услуга выбрана.", reply_markup=None)
     await state.update_data(service=callback.data)
     await state.set_state(OrderForm.name_car)
     await callback.message.answer("🚗Назовите модель и марку машины:")
