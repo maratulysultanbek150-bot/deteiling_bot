@@ -96,10 +96,10 @@ async def set_phone_number(message: Message, state: FSMContext):
     await state.update_data(phone_number=message.text)
     order_data = await state.get_data()
     await message.answer(
-        f"""🛠️Услуга: {order_data['service']}.
-🚗Машина: {order_data['name_car']}.
-👤Имя: {order_data['user_name']}.
-📞Телефон: {order_data['phone_number']}.""",
+        f"""🛠️Услуга: {order_data.get('service')}.
+🚗Машина: {order_data.get('name_car')}
+👤Имя: {order_data.get('user_name')}.
+📞Телефон: {order_data.get('phone_number')}.""",
         reply_markup=order_moderation_kb,
     )
 
